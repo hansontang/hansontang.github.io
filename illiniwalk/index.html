@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>illiniwalk · Explore UIUC</title>
+  <meta name="description" content="Walk, bike, and explore the University of Illinois Urbana-Champaign campus in your browser.">
+  <meta property="og:title" content="illiniwalk · Explore UIUC">
+  <meta property="og:description" content="A bilingual campus walk through UIUC.">
+  <meta property="og:image" content="https://uiuc-quad-walk-hanson.hansonthxofficial.chatgpt.site/campus-cover.jpg">
+  <link rel="canonical" href="https://hansontang.github.io/illiniwalk/">
+  <link rel="preconnect" href="https://uiuc-quad-walk-hanson.hansonthxofficial.chatgpt.site">
+  <style>
+    :root { color-scheme: dark; color: #fff5ec; background: #14212b; font: 15px/1.4 system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0,1fr); }
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+      min-height: 46px; padding: env(safe-area-inset-top) max(.75rem,env(safe-area-inset-right)) 0 max(.75rem,env(safe-area-inset-left));
+      border-bottom: 1px solid #42525f; background: #172631;
+    }
+    .wordmark { font-size: 1.08rem; font-weight: 700; color: #ffc3aa; letter-spacing: -.04em; text-decoration: none; }
+    nav { display: flex; align-items: center; gap: clamp(.5rem, 2vw, 1.2rem); }
+    a { color: #f1e6df; padding: .55rem 0; font-size: .83rem; text-underline-offset: .18em; }
+    a:hover { color: #ffc3aa; }
+    a:focus-visible { outline: 2px solid #ffc3aa; outline-offset: 3px; }
+    main { min-height: 0; padding-bottom: env(safe-area-inset-bottom); }
+    iframe { display: block; border: 0; width: 100%; height: 100%; background: #14212b; }
+    iframe[hidden] { display: none; }
+    noscript p { margin: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="wordmark" href="./">illiniwalk</a>
+    <nav aria-label="Site links">
+      <a id="homepage" href="../">Personal homepage</a>
+      <a id="direct" href="https://uiuc-quad-walk-hanson.hansonthxofficial.chatgpt.site/" target="_blank" rel="noopener">Open in new tab</a>
+    </nav>
+  </header>
+  <main>
+    <iframe id="game" title="illiniwalk campus simulator" allow="fullscreen; clipboard-write" allowfullscreen hidden></iframe>
+    <noscript><p><a href="https://uiuc-quad-walk-hanson.hansonthxofficial.chatgpt.site/">Open illiniwalk directly</a></p></noscript>
+  </main>
+  <script>
+    const direct = document.getElementById('direct');
+    const iframe = document.getElementById('game');
+    const query = new URLSearchParams(location.search);
+    const target = new URL(direct.href);
+    const requestedLanguage = query.get('lang');
+    if (requestedLanguage === 'zh' || requestedLanguage === 'en') target.searchParams.set('lang', requestedLanguage);
+    for (const key of ['stop', 'tour', 'route', 'replay', 'view', 'stroll']) {
+      const value = query.get(key);
+      if (value) target.searchParams.set(key, value);
+    }
+    if ((target.searchParams.get('lang') || navigator.language).toLowerCase().split('-')[0] === 'zh') {
+      document.documentElement.lang = 'zh-CN';
+      document.title = 'illiniwalk · UIUC 校园漫游';
+      document.querySelector('nav').setAttribute('aria-label', '站点链接');
+      document.getElementById('homepage').textContent = '个人主页';
+      direct.textContent = '在新标签页打开';
+      iframe.title = 'illiniwalk 校园漫游';
+    }
+    direct.href = iframe.src = target.href;
+    iframe.hidden = false;
+  </script>
+</body>
+</html>
