@@ -25,10 +25,18 @@ short_bio: >-
     <a href="https://illinois.edu/">University of Illinois Urbana-Champaign</a>,
     studying Computer Science &amp; Mathematics with a minor in Statistics.</p>
 
-    <p>My research interests include natural language processing, data selection, and AI agents.
-    My recent work studies evidence selection for retrieval-augmented generation,
-    how scientific novelty relates to recognition, and the evaluation of language model agents.
-    I am currently exploring data selection for reinforcement learning post-training.</p>
+    <p>My research lies at the intersection of machine learning and natural language processing.
+    I study how language models learn from, select, and use information under practical compute
+    and context limits. My recent work spans generalization-based training data selection,
+    constraint-sensitive evidence selection for retrieval-augmented generation, and the relationship
+    between scientific novelty and recognition. Across these projects, I am interested in understanding
+    when selection scores and evaluation metrics fail to reflect downstream usefulness.</p>
+
+    <p>I am interested in extending these ideas to memory and context management for long-horizon agents:
+    deciding which facts to retain, compress, or discard as user constraints and world states change.
+    I also want to use controlled diagnostics to identify model failures and guide synthetic supervision
+    and data-efficient post-training. My broader interests include agent evaluation and automated
+    research under limited compute and interaction budgets.</p>
 
     <p>I am fortunate to work with
     <a href="https://yuzhimanhua.github.io/">Prof. Yu Zhang</a> at Texas A&amp;M University.
@@ -68,7 +76,7 @@ experience:
   logo: /assets/images/badges/sjtu.jpg
   position: Research Intern
   dept: "Advisor: Prof. Linfeng Zhang"
-  date: May 2024 - Feb 2025
+  date: May 2024 - Jun. 2025
 
 awards:
 - name: AAAI-26 Student Scholarship & Volunteer Program
