@@ -14,7 +14,7 @@
 .walk {
     background: white;
     display: grid;
-    grid-template-columns: 3fr 2fr;
+    grid-template-columns: 1.32fr 1fr;
     overflow: hidden;
     border-radius: 1rem;
     box-shadow: 0 2px 5px #152a4112, 0 12px 36px #152a410a;
@@ -74,7 +74,7 @@
 .walk-places {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: .9rem;
+    gap: .85rem 1rem;
 }
 
 .walk-places label {
@@ -91,10 +91,15 @@
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 1.7;
+    aspect-ratio: 1.9;
     object-fit: cover;
     margin-bottom: .48rem;
     border-radius: .4rem;
+}
+
+.walk-places label span {
+    display: block;
+    margin-inline: -.28rem;
 }
 
 .walk-places label:hover img {
@@ -163,11 +168,19 @@
     .playground { margin-top: .15rem; }
     .playground h1 { margin-bottom: 1rem; font-size: 1.7rem; }
     .walk { display: block; }
-    .walk-view { aspect-ratio: 1.85; }
+    .walk-view { aspect-ratio: 1.95; }
     .walk-body { padding: 1.25rem; }
     .walk h2 { font-size: 1.85rem; margin-bottom: .7rem; }
     .walk p { font-size: 1rem; margin-bottom: 1rem; }
-    .walk-places { gap: .72rem; }
+    .walk-places { gap: .65rem .72rem; }
+    .walk-places label { font-size: .8rem; }
     .walk-actions { margin-top: 1.2rem; }
     .walk-actions button { padding: .55rem .75rem; }
+}
+
+@media (max-width: 374.98px) {
+    .walk-body { padding: 1rem; }
+    .walk-places { grid-template-columns: 1fr 1.2fr 1fr; gap: .6rem; }
+    .walk-places img { height: 2.6rem; }
+    .walk-places label { font-size: .75rem; }
 }
