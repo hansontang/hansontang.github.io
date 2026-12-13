@@ -1,0 +1,65 @@
+---
+layout: default
+title: Playground
+navbar_title: Playground
+permalink: /playground/
+stylesheet: /assets/css/playground.css
+description: Explore the University of Illinois Urbana-Champaign campus on foot or by bike in illiniwalk, a 3D browser game by Hanson Tang.
+preview_image: /assets/images/illiniwalk/quad.webp
+starts:
+  - name: Main Quad
+    stop: center
+    image: quad
+    alt: Foellinger Auditorium lit up at night across the Main Quad
+  - name: Siebel CS
+    stop: siebelWestDoor
+    image: siebel
+    alt: The glass corner of the Siebel Center for Computer Science
+  - name: Kari Ponds
+    stop: kariBridge
+    image: pond
+    alt: Japan House seen across the water from the footbridge
+---
+<main class="playground">
+    <h1>Playground</h1>
+    <form class="walk" action="{{ '/illiniwalk/' | relative_url }}" method="get" aria-labelledby="walk-name">
+        <div class="walk-view">
+            {% for place in page.starts %}
+            <img data-preview="{{ place.stop }}" width="1280" height="924"
+                 src="{{ '/assets/images/illiniwalk/' | relative_url }}{{ place.image }}.webp"
+                 alt="{{ place.alt | escape }}" {% unless forloop.first %}hidden{% endunless %}>
+            {% endfor %}
+        </div>
+        <div class="walk-body">
+            <h2 id="walk-name"><span aria-hidden="true">I</span>illiniwalk</h2>
+            <p>I recreated my campus at the University of Illinois Urbana-Champaign in 3D. Explore on foot or by bike, and look for the geese outside Grainger Library.</p>
+            <fieldset>
+                <legend>Choose a starting point</legend>
+                <div class="walk-places">
+                    {% for place in page.starts %}
+                    <label>
+                        <input class="sr-only" type="radio" name="stop" value="{{ place.stop }}" {% if forloop.first %}checked{% endif %}>
+                        <img width="1280" height="924" src="{{ '/assets/images/illiniwalk/' | relative_url }}{{ place.image }}.webp" alt="">
+                        <span>{{ place.name }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </fieldset>
+            <div class="walk-actions">
+                <button type="submit" name="lang" value="en">Start walking <span aria-hidden="true">→</span></button>
+                <button type="submit" name="lang" value="zh" lang="zh-Hans">中文漫游</button>
+            </div>
+        </div>
+    </form>
+</main>
+<script type="module">
+    const walk = document.querySelector('.walk');
+    function previewStart() {
+        const stop = walk.elements.namedItem('stop').value;
+        walk.querySelectorAll('[data-preview]').forEach(image => {
+            image.hidden = image.dataset.preview !== stop;
+        });
+    }
+    walk.addEventListener('change', previewStart);
+    window.addEventListener('pageshow', previewStart);
+</script>
