@@ -5,12 +5,12 @@ navbar_title: Playground
 permalink: /playground/
 stylesheet: /assets/css/playground.css
 description: Explore the University of Illinois Urbana-Champaign campus on foot or by bike in illiniwalk, a 3D browser game by Hanson Tang.
-preview_image: /assets/images/illiniwalk/quad.webp
+preview_image: /assets/images/illiniwalk/quad.webp?v=20261215
 starts:
   - name: Main Quad
     stop: center
     image: quad
-    alt: Foellinger Auditorium lit up at night across the Main Quad
+    alt: Foellinger Auditorium at twilight beyond the crossing paths of the Main Quad
   - name: Illini Union
     stop: north
     image: union
@@ -22,7 +22,7 @@ starts:
   - name: Siebel CS
     stop: siebelWestDoor
     image: siebel
-    alt: The glass corner of the Siebel Center for Computer Science
+    alt: The illuminated west entrance and bench beneath the glass facade of Siebel CS
   - name: Grainger Library
     stop: grainger
     image: grainger
@@ -38,7 +38,7 @@ starts:
         <div class="walk-view">
             {% for place in page.starts %}
             <img data-preview="{{ place.stop }}" width="1280" height="924"
-                 src="{{ '/assets/images/illiniwalk/' | relative_url }}{{ place.image }}.webp"
+                 src="{{ '/assets/images/illiniwalk/' | relative_url }}{{ place.image }}.webp?v=20261215"
                  alt="{{ place.alt | escape }}" {% unless forloop.first %}hidden{% endunless %}>
             {% endfor %}
         </div>
@@ -51,7 +51,7 @@ starts:
                     {% for place in page.starts %}
                     <label>
                         <input class="sr-only" type="radio" name="stop" value="{{ place.stop }}" {% if forloop.first %}checked{% endif %}>
-                        <img width="1280" height="924" src="{{ '/assets/images/illiniwalk/' | relative_url }}{{ place.image }}.webp" alt="">
+                        <img width="1280" height="924" src="{{ '/assets/images/illiniwalk/' | relative_url }}{{ place.image }}.webp?v=20261215" alt="">
                         <span>{{ place.name }}</span>
                     </label>
                     {% endfor %}
